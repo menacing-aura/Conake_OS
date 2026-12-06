@@ -1,0 +1,10 @@
+[Desktop Entry]
+Version=1.0
+Type=Application
+Name=Uninstall Apps
+Comment=View installed apps and remove the ones you no longer want
+Exec=gnome-software --mode=installed
+Icon=org.gnome.Software
+Terminal=false
+Categories=System;PackageManager;
+StartupNotify=true
