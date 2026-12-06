@@ -1,0 +1,74 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1600" height="900" viewBox="0 0 1600 900">
+  <defs>
+    <linearGradient id="sky" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#080b2b"/>
+      <stop offset="0.55" stop-color="#21104b"/>
+      <stop offset="1" stop-color="#4a174f"/>
+    </linearGradient>
+    <radialGradient id="moon" cx="50%" cy="50%" r="50%">
+      <stop offset="0" stop-color="#ffffff"/>
+      <stop offset="0.65" stop-color="#d8dcff"/>
+      <stop offset="1" stop-color="#9e8cff"/>
+    </radialGradient>
+    <linearGradient id="windowGlow" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#15133d" stop-opacity=".25"/>
+      <stop offset="1" stop-color="#ff69c8" stop-opacity=".08"/>
+    </linearGradient>
+    <filter id="glow">
+      <feGaussianBlur stdDeviation="10" result="b"/>
+      <feMerge><feMergeNode in="b"/><feMergeNode in="SourceGraphic"/></feMerge>
+    </filter>
+  </defs>
+  <rect width="1600" height="900" fill="#090713"/>
+  <rect x="0" y="0" width="1600" height="650" fill="url(#sky)"/>
+  <circle cx="1210" cy="170" r="92" fill="url(#moon)" opacity=".95" filter="url(#glow)"/>
+  <circle cx="1170" cy="140" r="13" fill="#b8bdf1" opacity=".45"/>
+  <circle cx="1240" cy="200" r="17" fill="#b8bdf1" opacity=".35"/>
+  <g fill="#bda9ff" opacity=".9">
+    <circle cx="910" cy="95" r="2"/><circle cx="1010" cy="125" r="2"/><circle cx="1370" cy="85" r="2"/>
+    <circle cx="1460" cy="185" r="3"/><circle cx="1110" cy="260" r="2"/><circle cx="840" cy="190" r="2"/>
+  </g>
+  <path d="M0 620 C220 520 430 560 610 515 C790 470 940 520 1110 480 C1280 445 1440 470 1600 430 L1600 900 L0 900Z" fill="#120f2b"/>
+  <path d="M790 560 L1110 335 L1410 560Z" fill="#25214d"/>
+  <path d="M975 438 L1110 335 L1242 438 L1170 420 L1110 390 L1048 420Z" fill="#ebe7ff" opacity=".9"/>
+  <g fill="#ff5dc8" opacity=".75">
+    <rect x="1120" y="580" width="8" height="30"/><rect x="1160" y="568" width="7" height="28"/>
+    <rect x="1200" y="590" width="8" height="25"/><rect x="1245" y="575" width="7" height="32"/>
+    <rect x="1290" y="585" width="8" height="26"/><rect x="1332" y="570" width="7" height="31"/>
+  </g>
+  <rect x="785" y="40" width="760" height="590" rx="18" fill="url(#windowGlow)" stroke="#6d5cff" stroke-width="5"/>
+  <path d="M785 40 V630 M1165 40 V630 M1545 40 V630" stroke="#2b2458" stroke-width="16"/>
+  <rect x="0" y="650" width="1600" height="250" fill="#151126"/>
+  <path d="M0 735 Q300 670 620 745 T1220 735 T1600 755 V900 H0Z" fill="#21183d"/>
+  <g opacity=".95">
+    <path d="M75 0 C160 135 240 115 315 185" fill="none" stroke="#1c102a" stroke-width="20"/>
+    <path d="M1490 0 C1390 125 1360 150 1285 235" fill="none" stroke="#1c102a" stroke-width="20"/>
+    <g fill="#ff78cf">
+      <circle cx="185" cy="112" r="16"/><circle cx="222" cy="145" r="13"/><circle cx="260" cy="168" r="14"/>
+      <circle cx="1390" cy="110" r="16"/><circle cx="1360" cy="145" r="12"/><circle cx="1318" cy="180" r="15"/>
+    </g>
+  </g>
+  <!-- stylized original anime character -->
+  <ellipse cx="455" cy="700" rx="275" ry="105" fill="#0a0814" opacity=".65"/>
+  <path d="M230 720 C225 570 275 420 420 390 C565 360 665 505 642 720Z" fill="#0d0b18"/>
+  <path d="M290 635 C305 485 330 355 445 330 C575 305 625 430 620 585 C580 500 500 475 432 500 C355 525 338 590 290 635Z" fill="#201235"/>
+  <path d="M330 360 C375 270 515 275 575 360 C620 425 592 515 520 552 C440 592 348 532 322 450 C310 414 313 387 330 360Z" fill="#f2c8d7"/>
+  <path d="M320 405 C325 285 425 260 520 300 C585 328 622 390 606 470 C565 418 538 375 485 352 C420 323 365 342 320 405Z" fill="#23102f"/>
+  <path d="M335 365 C355 285 470 248 545 310 C487 276 395 305 365 388Z" fill="#3c174d"/>
+  <ellipse cx="405" cy="427" rx="24" ry="15" fill="#5d2c77"/>
+  <ellipse cx="512" cy="425" rx="24" ry="15" fill="#5d2c77"/>
+  <circle cx="410" cy="425" r="7" fill="#ff7bd5"/><circle cx="517" cy="423" r="7" fill="#ff7bd5"/>
+  <path d="M450 468 Q466 480 486 466" fill="none" stroke="#b8708e" stroke-width="5" stroke-linecap="round"/>
+  <path d="M220 720 C245 600 300 540 382 540 C470 540 550 615 590 760Z" fill="#0d0c18"/>
+  <path d="M298 555 Q420 620 552 560" fill="none" stroke="#a970ff" stroke-width="10" opacity=".7"/>
+  <path d="M320 565 Q398 620 470 602" fill="none" stroke="#ff7bd5" stroke-width="7" opacity=".7"/>
+  <path d="M204 760 Q405 690 655 778" fill="none" stroke="#271a3f" stroke-width="60" stroke-linecap="round"/>
+  <g fill="#ff7bd5" opacity=".75">
+    <ellipse cx="760" cy="320" rx="8" ry="17" transform="rotate(25 760 320)"/>
+    <ellipse cx="860" cy="255" rx="7" ry="15" transform="rotate(-28 860 255)"/>
+    <ellipse cx="1040" cy="305" rx="8" ry="17" transform="rotate(22 1040 305)"/>
+    <ellipse cx="1430" cy="300" rx="7" ry="15" transform="rotate(-18 1430 300)"/>
+  </g>
+  <text x="82" y="830" font-family="DejaVu Sans, sans-serif" font-size="34" font-weight="700" fill="#f8f4ff">CONAKE OS</text>
+  <text x="83" y="866" font-family="DejaVu Sans, sans-serif" font-size="17" fill="#b7adcc">NEON ANIME NIGHT</text>
+</svg>
