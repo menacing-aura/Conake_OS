@@ -30,8 +30,8 @@ def _background_dir():
 
 BACKGROUNDS = _background_dir()
 THEMES = {
-    "anime": {"name": "Neon Anime Night", "accent": "#ff7bd5", "panel": "#160f2c",
-              "wallpaper": str(BACKGROUNDS / "conake-neon-anime.svg")},
+    "anime": {"name": "Moonlit Neon Bedroom", "accent": "#8956ac", "panel": "#1b152d",
+              "wallpaper": str(BACKGROUNDS / "conake-moonlit-bedroom.webp")},
     "sakura": {"name": "Sakura nights", "accent": "#f4a9c5", "panel": "#251d34",
                "wallpaper": str(BACKGROUNDS / "conake-afterlight.png")},
     "moonlit": {"name": "Moonlit lake", "accent": "#8ed9cf", "panel": "#152b3b",
