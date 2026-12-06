@@ -18,7 +18,6 @@ network-manager
 network-manager-gnome
 earlyoom
 zram-tools
-firefox-esr
 arc-theme
 papirus-icon-theme
 fonts-noto-core
@@ -32,3 +31,6 @@ python3-pil.imagetk
 python3-oauthlib
 python3-requests-oauthlib
 librsvg2-common
+ca-certificates
+wget
+webp-pixbuf-loader

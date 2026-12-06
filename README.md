@@ -2,7 +2,7 @@
 
 Conake OS v0.1 is a Debian-based live desktop prototype. It uses Debian Live and
 XFCE rather than a custom kernel, with boot-time RAM profiling, zRAM, a small
-welcome screen, and a reproducible ISO build workflow.
+welcome screen, a moonlit anime desktop theme, Google Chrome as the bundled browser, and a reproducible ISO build workflow.
 
 ## Download
 

@@ -15,21 +15,22 @@ except ImportError:
     Image = ImageOps = ImageTk = None
 
 
-BG = "#11101c"
-CARD = "#1d1b2c"
-FIELD = "#29263b"
-FG = "#f1eef9"
-MUTED = "#ada6c4"
-PINK = "#f2a7cf"
-CYAN = "#8edbdc"
+BG = "#0f0d1a"
+CARD = "#1b152d"
+FIELD = "#2e183f"
+FG = "#f8f4ff"
+MUTED = "#b8a9cf"
+PINK = "#b86ab5"
+CYAN = "#8fa2e8"
+VIOLET = "#8956ac"
 
 
 class Studio:
     def __init__(self, root):
         self.root = root
         self.root.title("Conake Studio")
-        self.root.geometry("1000x720")
-        self.root.minsize(780, 580)
+        self.root.geometry("1080x760")
+        self.root.minsize(820, 600)
         self.root.configure(background=BG)
         self.root.protocol("WM_DELETE_WINDOW", self.close)
         self.results = queue.Queue()
@@ -63,9 +64,21 @@ class Studio:
 
         header = tk.Frame(root, bg=BG, padx=30, pady=22)
         header.pack(fill="x")
-        self.label(header, "C O N A K E   O S", color=CYAN, size=10, bold=True).pack(anchor="w")
-        self.label(header, "Conake Studio", size=27, bold=True).pack(anchor="w", pady=(7, 3))
-        self.label(header, "Make this desktop yours.", color=MUTED, size=12).pack(anchor="w")
+        eyebrow = tk.Frame(header, bg=BG)
+        eyebrow.pack(fill="x")
+        self.label(eyebrow, "C O N A K E   S T U D I O", color=CYAN, size=10, bold=True).pack(side="left")
+        badge = tk.Label(
+            eyebrow, text="  MOONLIT MODE  ", bg="#4d2966", fg=FG,
+            font=("DejaVu Sans", 9, "bold"), padx=8, pady=3,
+        )
+        badge.pack(side="right")
+        self.label(header, "Make the desktop feel alive.", size=29, bold=True).pack(anchor="w", pady=(9, 3))
+        self.label(
+            header,
+            "Deep indigo, plum glass, moonlight blue, and soft violet pulled from the wallpaper.",
+            color=MUTED,
+            size=11,
+        ).pack(anchor="w")
 
         self.notebook = ttk.Notebook(root)
         self.notebook.pack(fill="both", expand=True, padx=24)
@@ -101,12 +114,12 @@ class Studio:
         style.theme_use("clam")
         style.configure(".", font=("DejaVu Sans", 10), background=CARD, foreground=FG)
         style.configure("TNotebook", background=BG, borderwidth=0, tabmargins=(4, 0, 4, 0))
-        style.configure("TNotebook.Tab", padding=(24, 12), background=BG, foreground=MUTED, borderwidth=0)
-        style.map("TNotebook.Tab", background=[("selected", CARD)], foreground=[("selected", PINK)])
-        style.configure("TButton", background=FIELD, foreground=FG, padding=(13, 9), borderwidth=0)
-        style.map("TButton", background=[("active", "#39344d"), ("disabled", "#242132")], foreground=[("disabled", MUTED)])
-        style.configure("Accent.TButton", background=PINK, foreground=BG, font=("DejaVu Sans", 10, "bold"))
-        style.map("Accent.TButton", background=[("active", "#ffd0e7"), ("disabled", FIELD)], foreground=[("disabled", MUTED)])
+        style.configure("TNotebook.Tab", padding=(26, 13), background=BG, foreground=MUTED, borderwidth=0)
+        style.map("TNotebook.Tab", background=[("selected", "#4d2966")], foreground=[("selected", PINK)])
+        style.configure("TButton", background=FIELD, foreground=FG, padding=(14, 10), borderwidth=0)
+        style.map("TButton", background=[("active", "#51368b"), ("disabled", "#1b152d")], foreground=[("disabled", MUTED)])
+        style.configure("Accent.TButton", background=VIOLET, foreground="#0d0916", font=("DejaVu Sans", 10, "bold"))
+        style.map("Accent.TButton", background=[("active", "#a77ac4"), ("disabled", FIELD)], foreground=[("disabled", MUTED)])
         style.configure("TCheckbutton", background=CARD, foreground=FG, padding=(0, 6), indicatorbackground=FIELD)
         style.map("TCheckbutton", background=[("active", CARD)], indicatorbackground=[("selected", PINK)])
         style.configure("TCombobox", fieldbackground=FIELD, background=FIELD, foreground=FG, arrowcolor=PINK, padding=7)
@@ -117,7 +130,7 @@ class Studio:
         style.configure("Vertical.TScrollbar", background=FIELD, troughcolor=CARD, arrowcolor=MUTED, borderwidth=0)
         self.root.option_add("*TCombobox*Listbox.background", FIELD)
         self.root.option_add("*TCombobox*Listbox.foreground", FG)
-        self.root.option_add("*TCombobox*Listbox.selectBackground", "#514462")
+        self.root.option_add("*TCombobox*Listbox.selectBackground", "#51368b")
         self.root.option_add("*TCombobox*Listbox.selectForeground", FG)
 
     @staticmethod
@@ -150,13 +163,13 @@ class Studio:
             canvas.yview_scroll(direction * 3, "units")
 
     def section(self, parent, title, subtitle=None):
-        self.label(parent, title, size=15, bold=True).pack(anchor="w", pady=(0, 6))
+        self.label(parent, "✦  " + title, color=PINK, size=15, bold=True).pack(anchor="w", pady=(0, 6))
         if subtitle:
             self.label(parent, subtitle, color=MUTED).pack(anchor="w", pady=(0, 16))
 
     def _wallpaper_tab(self):
         page = self.wallpaper_page
-        self.section(page, "Your world, your wallpaper", "Start with an anime-inspired palette, or bring your own image.")
+        self.section(page, "Your world, your wallpaper", "Start with Moonlit Neon Bedroom, then tune the desktop around its colors.")
         presets = tk.Frame(page, bg=CARD)
         presets.pack(fill="x", pady=(0, 20))
         for index, (key, theme) in enumerate(core.THEMES.items()):
@@ -185,7 +198,7 @@ class Studio:
         self.label(library, "Wallpaper library", bold=True).pack(anchor="w", pady=(0, 8))
         list_frame = tk.Frame(library, bg=CARD)
         list_frame.pack(fill="both", expand=True)
-        self.wallpaper_list = tk.Listbox(list_frame, height=8, bg=FIELD, fg=FG, selectbackground="#514462",
+        self.wallpaper_list = tk.Listbox(list_frame, height=8, bg=FIELD, fg=FG, selectbackground="#51368b",
                                         selectforeground=FG, highlightthickness=0, borderwidth=0,
                                         font=("DejaVu Sans", 10), activestyle="none", exportselection=False)
         list_scroll = ttk.Scrollbar(list_frame, orient="vertical", command=self.wallpaper_list.yview)

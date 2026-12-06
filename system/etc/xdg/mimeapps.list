@@ -1,0 +1,11 @@
+[Default Applications]
+text/html=conake-browser.desktop
+application/xhtml+xml=conake-browser.desktop
+x-scheme-handler/http=conake-browser.desktop
+x-scheme-handler/https=conake-browser.desktop
+
+[Added Associations]
+text/html=conake-browser.desktop;
+application/xhtml+xml=conake-browser.desktop;
+x-scheme-handler/http=conake-browser.desktop;
+x-scheme-handler/https=conake-browser.desktop;

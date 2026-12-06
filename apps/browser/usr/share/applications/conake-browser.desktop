@@ -1,10 +1,10 @@
 [Desktop Entry]
 Version=1.0
 Type=Application
-Name=Conake Browser
-Comment=Browse the web with Conake
-Exec=firefox-esr %u
-Icon=firefox-esr
+Name=Google Chrome
+Comment=Browse the web with Google Chrome
+Exec=google-chrome-stable %U
+Icon=google-chrome
 Terminal=false
 Categories=Network;WebBrowser;
 StartupNotify=true

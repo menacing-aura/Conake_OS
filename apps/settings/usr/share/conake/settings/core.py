@@ -30,6 +30,8 @@ def _background_dir():
 
 BACKGROUNDS = _background_dir()
 THEMES = {
+    "anime": {"name": "Moonlit Neon Bedroom", "accent": "#8956ac", "panel": "#1b152d",
+              "wallpaper": str(BACKGROUNDS / "conake-moonlit-bedroom.webp")},
     "sakura": {"name": "Sakura nights", "accent": "#f4a9c5", "panel": "#251d34",
                "wallpaper": str(BACKGROUNDS / "conake-afterlight.png")},
     "moonlit": {"name": "Moonlit lake", "accent": "#8ed9cf", "panel": "#152b3b",
@@ -43,10 +45,10 @@ if not Path(THEMES["minimal"]["wallpaper"]).exists():
     THEMES["minimal"]["wallpaper"] = str(BACKGROUNDS / "conake-minimal.svg")
 
 DEFAULTS = {
-    "theme": "sakura", "wallpaper": THEMES["sakura"]["wallpaper"],
+    "theme": "anime", "wallpaper": THEMES["anime"]["wallpaper"],
     "wallpaper_style": "zoom", "panel_id": 1, "panel_position": "bottom",
     "panel_size": 40, "panel_length": 100, "panel_autohide": "never",
-    "panel_opacity": 94, "panel_color": THEMES["sakura"]["panel"],
+    "panel_opacity": 94, "panel_color": THEMES["anime"]["panel"],
     "taskbar_labels": True, "dark_mode": True, "compositing": True,
     "desktop_icons": False, "font_size": 10, "clock_24h": True,
     "workspaces": 4, "welcome_on_login": True,

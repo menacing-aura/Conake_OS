@@ -1,0 +1,16 @@
+#!/bin/sh
+set -eu
+
+deb=/tmp/google-chrome-stable_current_amd64.deb
+trap 'rm -f "$deb"' EXIT
+
+wget --https-only -qO "$deb"   https://dl.google.com/linux/direct/google-chrome-stable_current_amd64.deb
+
+if ! DEBIAN_FRONTEND=noninteractive dpkg -i "$deb"; then
+  apt-get update
+  DEBIAN_FRONTEND=noninteractive apt-get -f install -y
+fi
+
+dpkg-query -W -f='${Status}\n' google-chrome-stable | grep -qx 'install ok installed'
+command -v google-chrome-stable >/dev/null
+apt-get clean
