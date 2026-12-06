@@ -73,12 +73,10 @@ class Studio:
         self.taskbar_page = self.page("Taskbar")
         self.desktop_page = self.page("Desktop")
         self.focus_page = self.page("Focus")
-        self.system_page = self.page("System")
         self._wallpaper_tab()
         self._taskbar_tab()
         self._desktop_tab()
         self._focus_tab()
-        self._system_tab()
 
         footer = tk.Frame(root, bg=BG, padx=28, pady=18)
         footer.pack(fill="x")
@@ -428,63 +426,6 @@ class Studio:
         self.timer_button.pack(side="left", padx=5)
         ttk.Button(actions, text="Reset", command=self.reset_timer).pack(side="left", padx=5)
         self.label(page, "Keep Studio open for the timer. A bell marks the end of each session.", color=MUTED, size=9).pack(anchor="center", pady=(20, 0))
-
-    def _system_tab(self):
-        page = self.system_page
-        self.section(
-            page,
-            "System",
-            "Recovery and replacement controls live here. Destructive disk actions stay guarded."
-        )
-
-        card = tk.Frame(page, bg=BG, padx=22, pady=22)
-        card.pack(fill="x", pady=(8, 18))
-        self.label(card, "Uninstall / Replace Conake OS", size=15, bold=True).pack(anchor="w")
-        self.label(
-            card,
-            "Conake OS v0.1.x is a live-only system. The button below checks the current "
-            "session and explains the safe next step without erasing disks.",
-            color=MUTED,
-            size=10,
-        ).pack(anchor="w", fill="x", pady=(7, 16))
-        ttk.Button(
-            card,
-            text="Uninstall / Replace Conake OS",
-            command=self.uninstall_or_replace,
-        ).pack(anchor="w")
-        self.label(
-            card,
-            "A real on-disk uninstall workflow will be enabled only after the permanent "
-            "installer can identify the Conake installation and recovery target safely.",
-            color=MUTED,
-            size=9,
-        ).pack(anchor="w", fill="x", pady=(14, 0))
-
-    def uninstall_or_replace(self):
-        live_markers = (
-            Path("/run/live/medium"),
-            Path("/lib/live/mount/medium"),
-            Path("/run/archiso/bootmnt"),
-        )
-        if any(marker.exists() for marker in live_markers):
-            messagebox.showinfo(
-                "Conake OS is running live",
-                "There is nothing installed to uninstall.\n\n"
-                "Shut down Conake OS, remove the USB drive, then boot the installer for "
-                "the operating system you want to use next.\n\n"
-                "No disks were changed.",
-                parent=self.root,
-            )
-            return
-
-        messagebox.showwarning(
-            "Permanent uninstall is not available yet",
-            "This Conake OS version does not include a permanent installer or a verified "
-            "on-disk uninstall workflow.\n\n"
-            "For safety, Conake Studio will not erase or repartition disks automatically. "
-            "Use recovery or another operating-system installer to replace Conake OS.",
-            parent=self.root,
-        )
 
     def set_custom_timer(self):
         try:
